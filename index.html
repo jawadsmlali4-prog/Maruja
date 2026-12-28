@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Boutique Maruja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-[#3E2215] bg-[#F8F4EC]">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b-2 border-[#D8B27B]">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <img src="images/logo.png" alt="Maruja Shop Logo" class="h-12 w-auto object-contain">
+            </div>
+
+            <div class="hidden md:flex gap-6 font-bold">
+                <a href="#products" class="text-[#C8102E] hover:text-[#3E2215] transition">Products</a>
+                <a href="#features" class="text-[#3E2215] hover:text-[#C8102E] transition">Why Us?</a>
+            </div>
+
+            <button id="cart-btn" onclick="toggleCart()" class="relative bg-[#C8102E] text-white px-4 py-2 rounded-full font-bold flex items-center gap-2 hover:bg-[#3E2215] transition">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Cart</span>
+                <span id="cart-count" class="cart-notification absolute -top-2 -right-2 bg-[#D8B27B] text-[#3E2215] text-xs font-black rounded-full h-6 w-6 flex items-center justify-center shadow">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO: video only + Shop Now button (no text, no overlay) ===== -->
+    <section class="relative w-full h-56 sm:h-72 md:h-[380px] overflow-hidden flex items-center justify-center text-center px-4">
+
+        <!-- Full video, no overlay -->
+        <video
+            id="hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            poster="images/logo.png"
+            class="absolute inset-0 w-full h-full object-cover object-center z-0">
+            <source src="images/hero.mp4" type="video/mp4">
+            <source src="images/تسوقي الآن.mp4" type="video/mp4">
+            <source src="images/تسوّقي الآن.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <!-- Only the Shop Now button over the video -->
+        <div class="relative z-20">
+            <a href="#products" class="hero-cta inline-block bg-[#C8102E] hover:bg-[#D8B27B] hover:text-[#3E2215] text-white px-9 py-3 md:px-11 md:py-4 rounded-full font-black text-lg md:text-xl transition shadow-2xl border-2 border-[#D8B27B]/80">
+                Shop Now
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="py-6 bg-white border-b border-[#D8B27B]/40">
+        <div class="container mx-auto px-4 flex gap-3 overflow-x-auto pb-2 scroll-container">
+            <button class="category-btn active" onclick="filterCategory('all', this)">All</button>
+            <button class="category-btn" onclick="filterCategory('classic', this)">Favorites</button>
+            <button class="category-btn" onclick="filterCategory('noisette', this)">Maruja</button>
+            <button class="category-btn" onclick="filterCategory('dark', this)">Merendina</button>
+            <button class="category-btn" onclick="filterCategory('caramel', this)">Milka</button>
+            <button class="category-btn" onclick="filterCategory('amande', this)">Cream</button>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <main id="products" class="py-12 container mx-auto px-4">
+        <h2 class="text-3xl font-black text-center mb-10 text-[#C8102E]">Our Products</h2>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+            <!-- 1 -->
+            <div class="product-card" data-category="classic">
+                <img src="images/produi-1.png" alt="Maruja Classic">
+                <h3>Merendina</h3>
+                <span class="weight">200g</span>
+                <p class="price">3 MAD</p>
+                <button class="add-btn" data-id="1" data-name="Maruja Classic" data-price="25" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+            <!-- 2 -->
+            <div class="product-card" data-category="noisette">
+                <img src="images/produi-2.png" alt="Maruja Noisette">
+                <h3>Maruja</h3>
+                <span class="weight">350g</span>
+                <p class="price">15 MAD</p>
+                <button class="add-btn" data-id="2" data-name="Maruja Noisette" data-price="30" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+            <!-- 3 -->
+            <div class="product-card" data-category="dark">
+                <img src="images/produi-3.png" alt="Maruja Dark">
+                <h3>Merendina</h3>
+                <span class="weight">600g</span>
+                <p class="price">40 MAD</p>
+                <button class="add-btn" data-id="3" data-name="Maruja Dark" data-price="28" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+            <!-- 4 -->
+            <div class="product-card" data-category="caramel">
+                <img src="images/produi-4.png" alt="Maruja Caramel">
+                <h3>Milka</h3>
+                <span class="weight">350g</span>
+                <p class="price">20 MAD</p>
+                <button class="add-btn" data-id="4" data-name="Maruja Caramel" data-price="32" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+            <!-- 5 -->
+            <div class="product-card" data-category="classic">
+                <img src="images/produi-5.png" alt="Maruja Coque">
+                <h3>Oreo</h3>
+                <span class="weight">150g</span>
+                <p class="price">5 MAD</p>
+                <button class="add-btn" data-id="5" data-name="Maruja Coque" data-price="27" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+            <!-- 6 -->
+            <div class="product-card" data-category="amande">
+                <img src="images/produi-6.png" alt="Maruja Amande">
+                <h3>Deemah Cream</h3>
+                <span class="weight">1500g</span>
+                <p class="price">50 MAD</p>
+                <button class="add-btn" data-id="6" data-name="Maruja Amande" data-price="35" onclick="addToCart(this)">🛒 Add to Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===== WHY US? (refined & premium) ===== -->
+    <section id="features" class="features-section py-16 md:py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+
+            <!-- Section title -->
+            <div class="text-center mb-12 md:mb-16">
+                <span class="inline-block bg-[#C8102E]/10 text-[#C8102E] border border-[#C8102E]/30 px-4 py-1 rounded-full text-sm font-bold mb-3">
+                    ⭐ Why choose us?
+                </span>
+                <h2 class="text-3xl md:text-4xl font-black text-[#3E2215]">
+                    Why is <span class="text-[#C8102E]">Maruja Shop</span> the best?
+                </h2>
+                <p class="text-gray-600 mt-3 max-w-xl mx-auto">
+                    We care about every detail so your Maruja arrives in perfect condition with the best possible shopping experience.
+                </p>
+            </div>
+
+            <!-- Three cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <h3>Fast Shipping 🚚</h3>
+                    <p>Delivery to all of Morocco within 2 to 4 business days, with order tracking.</p>
+                    <span class="feature-tag">Guaranteed Delivery</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card feature-card-highlight">
+                    <div class="feature-number">02</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Premium 350g Quality 🏆</h3>
+                    <p>Original Maruja at 350g, made with carefully selected ingredients for an irresistible taste.</p>
+                    <span class="feature-tag">100% Original</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Safe & Fast Ordering 🔒</h3>
+                    <p>Confirm your order directly through the website; it is stored securely in the database.</p>
+                    <span class="feature-tag">Full Protection</span>
+                </div>
+
+            </div>
+
+            <!-- Trust / stats bar -->
+            <div class="trust-bar mt-12">
+                <div class="trust-item">
+                    <strong>350g</strong>
+                    <span>Original Weight</span>
+                </div>
+                <div class="trust-item">
+                    <strong>+1000</strong>
+                    <span>Happy Customers</span>
+                </div>
+                <div class="trust-item">
+                    <strong>24/7</strong>
+                    <span>Fast Support</span>
+                </div>
+                <div class="trust-item">
+                    <strong>100%</strong>
+                    <span>Guaranteed Quality</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== MODAL ===== -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold text-[#C8102E] mb-3">📝 Confirm Order</h3>
+            <label class="block text-left font-bold mb-1">Full Name:</label>
+            <input type="text" id="customer-name" placeholder="e.g. Ahmed" required>
+            <p class="my-3">Total: <strong id="modal-total" class="text-[#C8102E]">0</strong> MAD</p>
+            <div class="modal-buttons">
+                <button onclick="confirmOrder()" class="confirm-btn">✅ Confirm</button>
+                <button onclick="closeModal()" class="cancel-btn">❌ Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CART ===== -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3 class="font-bold text-lg">🛒 Shopping Cart</h3>
+            <button onclick="toggleCart()" class="close-btn">✖</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <p class="font-bold mb-2">Total: <span id="cart-total" class="text-[#C8102E]">0</span> MAD</p>
+            <button onclick="openCheckout()" class="checkout-btn">💳 Confirm Order</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+    <footer class="bg-[#3E2215] text-[#F8F4EC] py-6 text-center mt-10">
+        <p>© 2026 Maruja Shop</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

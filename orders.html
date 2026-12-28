@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Dashboard - Maruja Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#F8F4EC] text-[#3E2215] min-h-screen">
+
+    <nav class="bg-white shadow-md border-b-2 border-[#D8B27B]">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="images/logo.png" alt="Logo" class="h-10 w-auto">
+                <span class="font-black text-[#C8102E] text-xl">Orders Dashboard</span>
+            </div>
+            <a href="index.html" class="bg-[#C8102E] text-white px-4 py-2 rounded-full font-bold hover:bg-[#3E2215] transition">
+                ⬅ Back to Store
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+
+        <div id="stats" class="grid grid-cols-2 gap-4 mb-8 hidden">
+            <div class="bg-[#3E2215] text-[#F8F4EC] rounded-2xl p-5 text-center border-2 border-[#D8B27B]">
+                <p class="text-sm opacity-80">Number of Orders</p>
+                <p id="orders-count" class="text-3xl font-black text-[#D8B27B]">0</p>
+            </div>
+            <div class="bg-[#C8102E] text-white rounded-2xl p-5 text-center border-2 border-[#D8B27B]">
+                <p class="text-sm opacity-80">Total Sales</p>
+                <p id="total-revenue" class="text-3xl font-black text-[#D8B27B]">0 MAD</p>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-black text-[#C8102E] mb-6">🧾 All Orders</h2>
+
+        <div id="orders-list" class="space-y-5">
+            <p class="text-center text-gray-500 text-lg">⏳ Loading orders...</p>
+        </div>
+
+    </div>
+
+    <script>
+        async function loadOrders() {
+            const listEl = document.getElementById("orders-list");
+            try {
+                const res = await fetch("orders.php");
+                const orders = await res.json();
+
+                if (!Array.isArray(orders) || orders.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="bg-white rounded-2xl p-10 text-center shadow">
+                            <p class="text-gray-500 text-lg">No orders yet 🛒</p>
+                        </div>`;
+                    return;
+                }
+
+                // Stats
+                document.getElementById("stats").classList.remove("hidden");
+                document.getElementById("orders-count").textContent = orders.length;
+                const total = orders.reduce((s, o) => s + parseFloat(o.total), 0);
+                document.getElementById("total-revenue").textContent = total.toFixed(0) + " MAD";
+
+                // Render orders
+                listEl.innerHTML = orders.map(o => {
+                    const itemsRows = (o.items || []).map(it => `
+                        <tr class="border-b border-gray-100">
+                            <td class="p-2 font-bold">${it.name || 'Product'}</td>
+                            <td class="p-2 text-center">${it.quantity}</td>
+                            <td class="p-2 text-center">${it.price} MAD</td>
+                            <td class="p-2 text-left font-bold text-[#C8102E]">${it.price * it.quantity} MAD</td>
+                        </tr>
+                    `).join("");
+
+                    return `
+                        <div class="bg-white rounded-2xl shadow-md border-l-8 border-[#C8102E] p-5">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                                <h3 class="text-lg font-black">
+                                    🧾 Order #${o.id} —
+                                    <span class="text-[#C8102E]">${o.customer_name}</span>
+                                </h3>
+                                <span class="text-sm text-gray-500">📅 ${o.created_at}</span>
+                            </div>
+
+                            <table class="w-full text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-[#3E2215] text-[#D8B27B]">
+                                        <th class="p-2 text-left rounded-tl-lg">Product</th>
+                                        <th class="p-2 text-center">Quantity</th>
+                                        <th class="p-2 text-center">Unit Price</th>
+                                        <th class="p-2 text-right rounded-tr-lg">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${itemsRows}</tbody>
+                            </table>
+
+                            <p class="text-right mt-3 font-black text-lg">
+                                Total: <span class="text-[#C8102E]">${o.total} MAD</span>
+                            </p>
+                        </div>
+                    `;
+                }).join("");
+
+            } catch (e) {
+                listEl.innerHTML = `
+                    <div class="bg-red-50 border border-red-300 text-red-700 p-5 rounded-xl text-center">
+                        ❌ Error loading orders. Make sure XAMPP is running and orders.php returns JSON.
+                    </div>`;
+            }
+        }
+
+        loadOrders();
+    </script>
+</body>
+</html>
